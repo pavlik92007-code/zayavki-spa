@@ -34,6 +34,10 @@ function parseTicketId(value) {
 }
 
 function readTicketFields(body = {}) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    body = {}
+  }
+
   const title = typeof body.title === 'string' ? body.title.trim() : ''
   const description = typeof body.description === 'string' ? body.description.trim() : ''
   const author = typeof body.author === 'string' ? body.author.trim() : ''

@@ -76,7 +76,8 @@ paths:
           application/json:
             schema:
               type: object
-              required: [status]
+              required:
+                - status
               properties:
                 status:
                   type: string
@@ -146,6 +147,11 @@ components:
             createdAt:
               type: string
               example: '2026-12-04 10:30:00'
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
   responses:
     BadRequest:
       description: Некорректные входные данные
@@ -159,9 +165,3 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApiError'
-  schemas:
-    ApiError:
-      type: object
-      properties:
-        error:
-          type: string
