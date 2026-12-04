@@ -16,6 +16,16 @@ const statusStyles = {
   'Выполнена': 'bg-emerald-100 text-emerald-700',
 }
 
+function BrandMark({ size = 'h-14 w-14' }) {
+  return (
+    <div className={`flex ${size} items-center justify-center rounded-2xl bg-blue-600 shadow-sm`}>
+      <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
+        <path d="M8 10H32L12 30H32" fill="none" stroke="white" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" />
+      </svg>
+    </div>
+  )
+}
+
 export default function App() {
   const [user, setUser] = useState(() => {
   const savedUser = localStorage.getItem('user')
@@ -191,8 +201,8 @@ const changeStatus = async (id, status) => {
       <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-2xl font-bold text-white">
-              З
+            <div className="mx-auto mb-4 flex justify-center">
+              <BrandMark />
             </div>
             <h1 className="text-2xl font-bold text-slate-800">Управление заявками</h1>
             <p className="mt-2 text-sm text-slate-500">Войдите в рабочую систему</p>
@@ -259,9 +269,7 @@ const changeStatus = async (id, status) => {
     <div className="min-h-screen bg-slate-100 text-slate-800">
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-slate-900 text-white md:flex">
         <div className="flex items-center gap-3 border-b border-slate-700 px-6 py-6">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold">
-            З
-          </div>
+          <BrandMark size="h-10 w-10" />
           <div>
             <h1 className="font-bold">Заявки</h1>
             <p className="text-xs text-slate-400">Рабочая система</p>
