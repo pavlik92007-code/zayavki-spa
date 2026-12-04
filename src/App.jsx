@@ -1,13 +1,14 @@
 
 import { useEffect, useMemo, useState } from 'react'
 
-const initialTickets = [
-  { id: 1, title: 'Не работает принтер', description: 'Принтер не отвечает на команды печати', author: 'Иванов И.И.', status: 'Новая', date: '02.12.2026' },
-  { id: 2, title: 'Проблема с интернетом', description: 'Нет подключения к сети на рабочем месте', author: 'Петров П.П.', status: 'В работе', date: '02.12.2026' },
-  { id: 3, title: 'Установка программы', description: 'Необходимо установить офисное ПО', author: 'Сидоров А.А.', status: 'Выполнена', date: '01.12.2026' },
-]
-
 const statuses = ['Новая', 'В работе', 'Выполнена']
+
+const formatCreatedAt = (value) => {
+  if (!value) return '—'
+  const datePart = value.split(' ')[0]
+  const [year, month, day] = datePart.split('-')
+  return year && month && day ? `${day}.${month}.${year}` : value
+}
 
 const statusStyles = {
   'Новая': 'bg-blue-100 text-blue-700',
@@ -58,7 +59,7 @@ export default function App() {
     setEditing(ticket.id)
     setForm({
       title: ticket.title,
-      description: ticket.description,
+      description: ticket.description || '',
       author: ticket.author,
     })
     setModal(true)
@@ -79,6 +80,7 @@ const saveTicket = async (event) => {
         },
         body: JSON.stringify({
           title: form.title,
+          description: form.description,
           author: form.author,
         }),
       })
@@ -102,6 +104,7 @@ const saveTicket = async (event) => {
         },
         body: JSON.stringify({
           title: form.title,
+          description: form.description,
           author: form.author,
         }),
       })
@@ -374,11 +377,11 @@ const changeStatus = async (id, status) => {
                       <td className="px-5 py-4">
                         <p className="font-semibold text-slate-800">{ticket.title}</p>
                         <p className="mt-1 max-w-xs truncate text-xs text-slate-500">
-                          {ticket.description}
+                          {ticket.description || ''}
                         </p>
                       </td>
                       <td className="px-5 py-4">{ticket.author}</td>
-                      <td className="px-5 py-4 text-slate-500">{ticket.date}</td>
+                      <td className="px-5 py-4 text-slate-500">{formatCreatedAt(ticket.createdAt || ticket.date)}</td>
                       <td className="px-5 py-4">
                         <select
                           value={ticket.status}

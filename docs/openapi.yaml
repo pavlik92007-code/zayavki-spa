@@ -1,0 +1,167 @@
+openapi: 3.0.3
+info:
+  title: API системы учёта заявок сотрудников
+  version: 1.0.0
+  description: REST API для получения и обработки заявок сотрудников.
+servers:
+  - url: http://localhost:3001
+    description: Локальный сервер разработки
+paths:
+  /api/tickets:
+    get:
+      summary: Получить список заявок
+      operationId: getTickets
+      responses:
+        '200':
+          description: Список заявок
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ticket'
+    post:
+      summary: Создать заявку
+      operationId: createTicket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketInput'
+      responses:
+        '201':
+          description: Заявка создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/tickets/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Положительный числовой идентификатор заявки
+        schema:
+          type: integer
+          minimum: 1
+    put:
+      summary: Изменить заявку
+      operationId: updateTicket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketInput'
+      responses:
+        '200':
+          description: Заявка обновлена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Изменить статус заявки
+      operationId: updateTicketStatus
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [Новая, В работе, Выполнена]
+      responses:
+        '200':
+          description: Статус обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Удалить заявку
+      operationId: deleteTicket
+      responses:
+        '200':
+          description: Результат удаления
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [success]
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  schemas:
+    TicketInput:
+      type: object
+      required: [title, author]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: Не работает принтер
+        description:
+          type: string
+          maxLength: 2000
+          example: Принтер не отвечает на команды печати
+        author:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Иванов И.И.
+    Ticket:
+      allOf:
+        - $ref: '#/components/schemas/TicketInput'
+        - type: object
+          required: [id, status, createdAt]
+          properties:
+            id:
+              type: integer
+              example: 1
+            status:
+              type: string
+              enum: [Новая, В работе, Выполнена]
+            createdAt:
+              type: string
+              example: '2026-12-04 10:30:00'
+  responses:
+    BadRequest:
+      description: Некорректные входные данные
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    NotFound:
+      description: Заявка не найдена
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
